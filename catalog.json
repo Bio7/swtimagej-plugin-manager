@@ -1,0 +1,40 @@
+{
+  "name": "SWTImageJ plugins",
+  "plugins": [
+    {
+      "id": "plugin-manager",
+      "name": "Plugin Manager",
+      "description": "Installs, updates and removes SWTImageJ plugins (this plugin).",
+      "homepage": "https://github.com/Bio7/swtimagej-plugin-manager",
+      "source": { "type": "github", "repo": "Bio7/swtimagej-plugin-manager", "asset": "Plugin_Manager*.jar" }
+    },
+    {
+      "id": "bioformats-swt",
+      "name": "Bio-Formats (SWT)",
+      "description": "An SWT GUI for the Bio-Formats importer and exporter. Bio-Formats itself (bioformats_package.jar, GPL) is not included: the plugin offers to download and install it at the first import.",
+      "homepage": "https://github.com/Bio7/swtimagej-bioformats",
+      "source": { "type": "github", "repo": "Bio7/swtimagej-bioformats", "asset": "Bio_Formats_SWT*.jar" }
+    },
+    {
+      "id": "zarr",
+      "name": "Zarr / Pyramid Reader",
+      "description": "Opens huge images (Zarr, whole-slide and tiled TIFF) with a pyramid view.",
+      "homepage": "https://github.com/Bio7/swtimagej-zarr",
+      "source": { "type": "github", "repo": "Bio7/swtimagej-zarr", "asset": "swtimagej-zarr-*.zip" }
+    },
+    {
+      "id": "gpu",
+      "name": "GPU Plugins",
+      "description": "ImageJ operations on the GPU with Metal or OpenCL via the Java FFM API: no native libraries, same results as ImageJ. Menu Plugins > GPU.",
+      "homepage": "https://github.com/Bio7/swtimagej-gpu",
+      "source": { "type": "github", "repo": "Bio7/swtimagej-gpu", "asset": "GPU_Plugins*.jar" }
+    },
+    {
+      "id": "llm-assistant",
+      "name": "LLM Assistant",
+      "description": "Connects SWTImageJ to OpenAI-compatible LLMs (OpenAI, LM Studio, Ollama): chat, macro and Java generation, Script Explorer integration, error markers with quick fixes, image analysis and document search (RAG).",
+      "homepage": "https://github.com/Bio7/swtimagej-llm-assistant",
+      "source": { "type": "github", "repo": "Bio7/swtimagej-llm-assistant", "asset": "LLM_Assistant*.jar" }
+    }
+  ]
+}

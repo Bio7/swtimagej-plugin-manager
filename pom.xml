@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>com.github.bio7</groupId>
+	<artifactId>swtimagej-plugin-manager</artifactId>
+	<!-- The release workflow sets the version from the tag: -Drevision=1.2.0 -->
+	<version>${revision}</version>
+	<packaging>jar</packaging>
+	<name>SWTImageJ Plugin Manager</name>
+	<description>Installs, updates and removes SWTImageJ plugins from GitHub, GitLab and Gitea/Forgejo releases.</description>
+	<url>https://github.com/Bio7/swtimagej-plugin-manager</url>
+	<licenses>
+		<license>
+			<name>EPL-2.0</name>
+			<url>https://www.eclipse.org/legal/epl-2.0/</url>
+		</license>
+	</licenses>
+
+	<properties>
+		<revision>0.1.0-SNAPSHOT</revision>
+		<maven.compiler.release>25</maven.compiler.release>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<!--
+		SWTImageJ (with SWT) is only needed for compiling and is not packaged: the jar-with-dependencies
+		of SWTImageJ's "app" module. Override with -Dswtimagej.jar=/path/to/SWTImageJ.jar
+		-->
+		<swtimagej.jar>${project.basedir}/../SWTImageJ/app/target/SWTImageJ-0.7.0-SNAPSHOT-jar-with-dependencies.jar</swtimagej.jar>
+	</properties>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.eclipse.swt.imagej</groupId>
+			<artifactId>swtimagej</artifactId>
+			<version>provided</version>
+			<scope>system</scope>
+			<systemPath>${swtimagej.jar}</systemPath>
+		</dependency>
+		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter</artifactId>
+			<version>5.11.4</version>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<!-- ImageJ only adds jars with "_" in the name to the Plugins menu -->
+		<finalName>Plugin_Manager</finalName>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.13.0</version>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>3.5.6</version>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-jar-plugin</artifactId>
+				<version>3.4.1</version>
+				<configuration>
+					<archive>
+						<manifest>
+							<!-- Implementation-Version: the manager shows and compares its own version -->
+							<addDefaultImplementationEntries>true</addDefaultImplementationEntries>
+						</manifest>
+					</archive>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+</project>

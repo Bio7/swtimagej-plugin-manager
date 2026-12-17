@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: EPL-2.0
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # SWTImageJ is needed for compiling only (it is not packaged)
+      - uses: actions/checkout@v4
+        with:
+          repository: eclipse-swtimagej/SWTImageJ
+          path: swtimagej
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Build SWTImageJ
+        run: |
+          mvn -B -ntp -f swtimagej/pom.xml install -DskipTests
+          mvn -B -ntp -f swtimagej/app/pom.xml package -DskipTests
+
+      - name: Build and test the Plugin Manager
+        run: |
+          SWTIMAGEJ_JAR=$(ls "$GITHUB_WORKSPACE"/swtimagej/app/target/*-jar-with-dependencies.jar | head -n 1)
+          mvn -B -ntp verify -Dswtimagej.jar="$SWTIMAGEJ_JAR"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Plugin_Manager
+          path: target/Plugin_Manager.jar

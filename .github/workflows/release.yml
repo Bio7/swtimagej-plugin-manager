@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: EPL-2.0
+# Publishes a release with Plugin_Manager.jar when a tag like v1.2.0 is pushed:
+#   git tag v0.1.0 && git push origin v0.1.0
+# The Plugin Manager finds new versions (also of itself) through these releases.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: eclipse-swtimagej/SWTImageJ
+          path: swtimagej
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Build SWTImageJ
+        run: |
+          mvn -B -ntp -f swtimagej/pom.xml install -DskipTests
+          mvn -B -ntp -f swtimagej/app/pom.xml package -DskipTests
+
+      - name: Build the Plugin Manager
+        run: |
+          SWTIMAGEJ_JAR=$(ls "$GITHUB_WORKSPACE"/swtimagej/app/target/*-jar-with-dependencies.jar | head -n 1)
+          mvn -B -ntp verify -Drevision="${GITHUB_REF_NAME#v}" -Dswtimagej.jar="$SWTIMAGEJ_JAR"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" target/Plugin_Manager.jar --title "Plugin Manager $GITHUB_REF_NAME" --generate-notes
