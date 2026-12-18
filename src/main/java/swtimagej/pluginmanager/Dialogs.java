@@ -2,6 +2,7 @@
 package swtimagej.pluginmanager;
 
 import org.eclipse.swt.SWT;
+import org.eclipse.swt.graphics.Color;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
 import org.eclipse.swt.widgets.Button;
@@ -50,7 +51,7 @@ final class Dialogs {
 		image.setLayoutData(new GridData(SWT.CENTER, SWT.TOP, false, false));
 		Text text = new Text(dialog, SWT.MULTI | SWT.READ_ONLY | SWT.WRAP | SWT.V_SCROLL);
 		text.setText(message);
-		text.setBackground(dialog.getBackground());
+		matchBackground(text, dialog);
 		GridData td = new GridData(SWT.FILL, SWT.FILL, true, true);
 		td.widthHint = 520;
 		int lines = Math.min(18, Math.max(3, message.split("\n", -1).length + message.length() / 90));
@@ -78,11 +79,29 @@ final class Dialogs {
 		AddDialog.center(parent, dialog);
 		dialog.open();
 		first.setFocus();
+		/* Again after a theme (e.g. a dark theme of an Eclipse application) has styled the opened dialog */
+		dialog.getDisplay().asyncExec(() -> {
+			if(!text.isDisposed())
+				matchBackground(text, dialog);
+		});
 		Display display = dialog.getDisplay();
 		while(!dialog.isDisposed()) {
 			if(!display.readAndDispatch())
 				display.sleep();
 		}
 		return result[0];
+	}
+
+	/**
+	 * The message on the background of the dialog, with a text color that is readable on it (black or white): a
+	 * theme may color the dialog and the text field differently, e.g. a dark dialog with the dark text of a light
+	 * text field.
+	 */
+	static void matchBackground(Text text, Shell dialog) {
+
+		Color background = dialog.getBackground();
+		text.setBackground(background);
+		double luminance = 0.2126 * background.getRed() + 0.7152 * background.getGreen() + 0.0722 * background.getBlue();
+		text.setForeground(dialog.getDisplay().getSystemColor(luminance < 128 ? SWT.COLOR_WHITE : SWT.COLOR_BLACK));
 	}
 }

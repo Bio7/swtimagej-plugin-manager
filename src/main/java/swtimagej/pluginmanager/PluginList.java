@@ -23,6 +23,7 @@ import org.eclipse.swt.widgets.Control;
 import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Label;
 import org.eclipse.swt.widgets.Listener;
+import org.eclipse.swt.widgets.Shell;
 
 /**
  * The plugins as a list grouped by catalog: per row an icon colored by state, the name with version and
@@ -50,7 +51,10 @@ final class PluginList {
 	private final Icons icons;
 	private final Actions actions;
 	private final Font bold;
-	private final Color background, alternate, selection, header, line, muted, green, orange;
+	private Color background, alternate, selection, header, line, muted, green, orange;
+	/* The background the colors were made for (see palette) */
+	private RGB paletteBase;
+	private Color foreground;
 	private final Map<PluginRow, Composite> rowWidgets = new LinkedHashMap<>();
 	private final List<Button> actionButtons = new ArrayList<>();
 	private final Set<String> collapsed = new HashSet<>();
@@ -62,17 +66,7 @@ final class PluginList {
 		this.icons = icons;
 		this.actions = actions;
 		Display display = parent.getDisplay();
-		background = display.getSystemColor(SWT.COLOR_LIST_BACKGROUND);
-		RGB bg = background.getRGB();
-		RGB fg = display.getSystemColor(SWT.COLOR_LIST_FOREGROUND).getRGB();
-		boolean dark = brightness(bg) < 128;
-		alternate = new Color(mix(bg, fg, 0.03));
-		header = new Color(mix(bg, fg, 0.07));
-		line = new Color(mix(bg, fg, 0.14));
-		muted = new Color(mix(bg, fg, 0.55));
-		selection = new Color(mix(bg, display.getSystemColor(SWT.COLOR_LIST_SELECTION).getRGB(), dark ? 0.45 : 0.18));
-		green = new Color(dark ? new RGB(0x6C, 0xC6, 0x7D) : new RGB(0x23, 0x80, 0x36));
-		orange = new Color(dark ? new RGB(0xF0, 0xA8, 0x4B) : new RGB(0xB8, 0x62, 0x00));
+		palette(parent.getShell());
 		FontData[] fd = parent.getFont().getFontData();
 		for(FontData f : fd)
 			f.setStyle(SWT.BOLD);
@@ -91,6 +85,34 @@ final class PluginList {
 		scroll.setContent(content);
 		scroll.addListener(SWT.Resize, e -> updateSize());
 		scroll.addDisposeListener(e -> bold.dispose());
+	}
+
+	/**
+	 * The colors of the list. Light: the colors of a list of the system. Dark: from the background of the window,
+	 * which may be dark by a theme (e.g. the dark theme of an Eclipse application) while the system colors are
+	 * those of a light list (white rows with the light text of the theme).
+	 */
+	private void palette(Shell shell) {
+
+		Display display = shell.getDisplay();
+		RGB window = shell.getBackground().getRGB();
+		boolean dark = brightness(window) < 128;
+		RGB bg = dark ? mix(window, new RGB(0, 0, 0), 0.25) : display.getSystemColor(SWT.COLOR_LIST_BACKGROUND).getRGB();
+		if(bg.equals(paletteBase))
+			return;
+		paletteBase = bg;
+		RGB fg = dark ? new RGB(0xE6, 0xE6, 0xE6) : display.getSystemColor(SWT.COLOR_LIST_FOREGROUND).getRGB();
+		background = new Color(bg);
+		alternate = new Color(mix(bg, fg, 0.03));
+		header = new Color(mix(bg, fg, 0.07));
+		line = new Color(mix(bg, fg, 0.14));
+		muted = new Color(mix(bg, fg, 0.55));
+		selection = new Color(mix(bg, display.getSystemColor(SWT.COLOR_LIST_SELECTION).getRGB(), dark ? 0.45 : 0.18));
+		green = new Color(dark ? new RGB(0x6C, 0xC6, 0x7D) : new RGB(0x23, 0x80, 0x36));
+		orange = new Color(dark ? new RGB(0xF0, 0xA8, 0x4B) : new RGB(0xB8, 0x62, 0x00));
+		foreground = new Color(fg);
+		if(content != null && !content.isDisposed())
+			content.setBackground(background);
 	}
 
 	Control control() {
@@ -123,6 +145,8 @@ final class PluginList {
 
 	private void rebuild(String emptyText) {
 
+		/* The window is styled now (a theme): the colors for its background */
+		palette(content.getShell());
 		String selectedId = selected != null ? selected.entry.id() : null;
 		selected = null;
 		content.setRedraw(false);
@@ -165,6 +189,7 @@ final class PluginList {
 		layout.marginHeight = 5;
 		h.setLayout(layout);
 		Label name = new Label(h, SWT.NONE);
+		name.setForeground(foreground);
 		name.setText((collapsed.contains(title) ? "▸  " : "▾  ") + title);
 		name.setFont(bold);
 		Label number = new Label(h, SWT.NONE);
@@ -218,6 +243,7 @@ final class PluginList {
 		ll.horizontalSpacing = 8;
 		title.setLayout(ll);
 		Label name = new Label(title, SWT.NONE);
+		name.setForeground(foreground);
 		name.setText(row.name());
 		name.setFont(bold);
 		Label version = new Label(title, SWT.NONE);

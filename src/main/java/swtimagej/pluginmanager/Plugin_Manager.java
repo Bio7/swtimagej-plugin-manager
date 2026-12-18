@@ -112,7 +112,8 @@ public class Plugin_Manager extends PlugInFrame implements PluginList.Actions {
 			if(display.getData(OPEN_SHELL_KEY) == shell)
 				display.setData(OPEN_SHELL_KEY, null);
 		});
-		if(icons.get("plugin") != null)
+		/* Not on macOS: there the icon of a window is the icon of the application in the Dock (like PlugInFrame) */
+		if(icons.get("plugin") != null && !ij.IJ.isMacOSX())
 			shell.setImage(icons.get("plugin"));
 		GridLayout layout = new GridLayout(1, false);
 		layout.marginWidth = layout.marginHeight = 10;
