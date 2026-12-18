@@ -18,7 +18,7 @@
     {
       "id": "zarr",
       "name": "Zarr / Pyramid Reader",
-      "description": "Opens huge images (Zarr, whole-slide and tiled TIFF) with a pyramid view.",
+      "description": "Opens huge images with a pyramid view: Zarr/OME-Zarr, whole-slide and large TIFF, FITS and JPEG, local or from a URL. Measurements, particle analysis and macros at full resolution, block by block.",
       "homepage": "https://github.com/Bio7/swtimagej-zarr",
       "source": { "type": "github", "repo": "Bio7/swtimagej-zarr", "asset": "swtimagej-zarr-*.zip" }
     },
