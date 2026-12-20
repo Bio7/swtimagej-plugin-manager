@@ -49,6 +49,7 @@ offers:
 | Zarr / Pyramid Reader | https://github.com/Bio7/swtimagej-zarr |
 | GPU Plugins | https://github.com/Bio7/swtimagej-gpu |
 | AI Models | https://github.com/Bio7/swtimagej-ai-models |
+| FFmpeg Recorder | https://github.com/Bio7/swtimagej-ffmpeg |
 | LLM Assistant | https://github.com/Bio7/swtimagej-llm-assistant |
 | Plugin Manager (this plugin) | https://github.com/Bio7/swtimagej-plugin-manager |
 

@@ -37,6 +37,13 @@
       "source": { "type": "github", "repo": "Bio7/swtimagej-ai-models", "asset": "AI_Models*.jar" }
     },
     {
+      "id": "ffmpeg",
+      "name": "FFmpeg Recorder",
+      "description": "Records cameras with an installed FFmpeg, also large sizes at high frame rates, and opens videos (mp4, mov, mkv, avi, webm) as virtual stacks with fast playback. FFmpeg has to be installed separately. Menu Plugins > FFmpeg.",
+      "homepage": "https://github.com/Bio7/swtimagej-ffmpeg",
+      "source": { "type": "github", "repo": "Bio7/swtimagej-ffmpeg", "asset": "FFmpeg_Recorder*.jar" }
+    },
+    {
       "id": "llm-assistant",
       "name": "LLM Assistant",
       "description": "Connects SWTImageJ to OpenAI-compatible LLMs (OpenAI, LM Studio, Ollama): chat, macro and Java generation, Script Explorer integration, error markers with quick fixes, image analysis and document search (RAG).",
