@@ -48,6 +48,7 @@ offers:
 | Bio-Formats (SWT) | https://github.com/Bio7/swtimagej-bioformats |
 | Zarr / Pyramid Reader | https://github.com/Bio7/swtimagej-zarr |
 | GPU Plugins | https://github.com/Bio7/swtimagej-gpu |
+| AI Models | https://github.com/Bio7/swtimagej-ai-models |
 | LLM Assistant | https://github.com/Bio7/swtimagej-llm-assistant |
 | Plugin Manager (this plugin) | https://github.com/Bio7/swtimagej-plugin-manager |
 
