@@ -30,6 +30,13 @@
       "source": { "type": "github", "repo": "Bio7/swtimagej-gpu", "asset": "GPU_Plugins*.jar" }
     },
     {
+      "id": "ai-models",
+      "name": "AI Models",
+      "description": "Runs deep learning models (ONNX, TorchScript) on images, stacks and signals: StarDist 2D/3D, YOLO, RT-DETR, bioimage.io, Deepness. Objects, classes, areas and volumes as overlay and table. ONNX Runtime is downloaded at the first use. Menu Plugins > AI Models.",
+      "homepage": "https://github.com/Bio7/swtimagej-ai-models",
+      "source": { "type": "github", "repo": "Bio7/swtimagej-ai-models", "asset": "AI_Models*.jar" }
+    },
+    {
       "id": "llm-assistant",
       "name": "LLM Assistant",
       "description": "Connects SWTImageJ to OpenAI-compatible LLMs (OpenAI, LM Studio, Ollama): chat, macro and Java generation, Script Explorer integration, error markers with quick fixes, image analysis and document search (RAG).",
