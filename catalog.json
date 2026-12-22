@@ -44,6 +44,13 @@
       "source": { "type": "github", "repo": "Bio7/swtimagej-ffmpeg", "asset": "FFmpeg_Recorder*.jar" }
     },
     {
+      "id": "thumbnails",
+      "name": "Thumbnail Viewer",
+      "description": "Thumbnails of the images of a folder (also of subfolders) in three sizes, with an info popup and opening with a chosen reader. Uses the previews of the Zarr and Bio-Formats plugins if installed. Docked in the main window or as a window. Menu Plugins > Thumbnails.",
+      "homepage": "https://github.com/Bio7/swtimagej-thumbnails",
+      "source": { "type": "github", "repo": "Bio7/swtimagej-thumbnails", "asset": "Thumbnail_Viewer*.jar" }
+    },
+    {
       "id": "llm-assistant",
       "name": "LLM Assistant",
       "description": "Connects SWTImageJ to OpenAI-compatible LLMs (OpenAI, LM Studio, Ollama): chat, macro and Java generation, Script Explorer integration, error markers with quick fixes, image analysis and document search (RAG).",
