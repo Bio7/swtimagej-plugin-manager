@@ -51,6 +51,13 @@
       "source": { "type": "github", "repo": "Bio7/swtimagej-thumbnails", "asset": "Thumbnail_Viewer*.jar" }
     },
     {
+      "id": "boofcv",
+      "name": "BoofCV (SWT)",
+      "description": "Computer vision with BoofCV: removes the perspective of photos by lines or a rectangle of known size, automatic upright of buildings and documents, registration to a reference image (SIFT, SURF), lens calibration from checkerboard photos and undistortion (OpenCV calibration files). Menu Plugins > BoofCV.",
+      "homepage": "https://github.com/Bio7/swtimagej-boofcv",
+      "source": { "type": "github", "repo": "Bio7/swtimagej-boofcv", "asset": "BoofCV_SWT*.jar" }
+    },
+    {
       "id": "llm-assistant",
       "name": "LLM Assistant",
       "description": "Connects SWTImageJ to OpenAI-compatible LLMs (OpenAI, LM Studio, Ollama): chat, macro and Java generation, Script Explorer integration, error markers with quick fixes, image analysis and document search (RAG).",

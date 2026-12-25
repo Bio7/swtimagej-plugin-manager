@@ -51,6 +51,7 @@ offers:
 | AI Models | https://github.com/Bio7/swtimagej-ai-models |
 | FFmpeg Recorder | https://github.com/Bio7/swtimagej-ffmpeg |
 | Thumbnail Viewer | https://github.com/Bio7/swtimagej-thumbnails |
+| BoofCV (SWT) | https://github.com/Bio7/swtimagej-boofcv |
 | LLM Assistant | https://github.com/Bio7/swtimagej-llm-assistant |
 | Plugin Manager (this plugin) | https://github.com/Bio7/swtimagej-plugin-manager |
 
